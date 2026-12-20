@@ -14,8 +14,7 @@ const organizer = [authenticate, requireRole('organizer')];
 const customer = [authenticate, requireRole('customer')];
 const uuid = z.string().uuid();
 
-app.get('/health', (_req, res) => res.json({ ok: true }));
-
+app.get('/', (_req, res) => res.json({ name: 'Event Booking API', health: '/health', docs: 'See README on GitHub' }));
 // ---------- AUTH ----------
 const registerSchema = z.object({
   name: z.string().min(1).max(100), email: z.string().email().toLowerCase(),
